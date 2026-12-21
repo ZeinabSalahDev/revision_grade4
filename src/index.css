@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-canvas: #F2F7FC;
+  --color-ink: #16243D;
+  --color-adventure: #1E6BFF;
+  --color-tech: #0D9488;
+  --color-safety: #4F46E5;
+  --color-gold: #F59E0B;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 34%),
+      radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.10), transparent 32%),
+      radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 38%),
+      #F2F7FC;
+    color: #16243D;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile storybook button bevels */
+.btn-bevel-primary {
+  box-shadow: 0 4px 0 #1348B8;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+.btn-bevel-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #1348B8;
+}
+.btn-bevel-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1348B8;
+}
+
+.btn-bevel-gold {
+  box-shadow: 0 4px 0 #B45309;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+.btn-bevel-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #B45309;
+}
+.btn-bevel-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #B45309;
+}
+
+.btn-bevel-tech {
+  box-shadow: 0 4px 0 #0F766E;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-bevel-tech:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #0F766E;
+}
+.btn-bevel-tech:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0F766E;
+}
+
+.btn-bevel-safety {
+  box-shadow: 0 4px 0 #3730A3;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-bevel-safety:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #3730A3;
+}
+.btn-bevel-safety:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3730A3;
+}
+
+.card-storybook {
+  background: #FFFFFF;
+  border: 2px solid #DCE7F5;
+  box-shadow: 0 4px 0 rgba(22, 36, 61, 0.06);
+}
+
+/* Compositor-only playful animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  70% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes celebrateBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-11px) scale(1.06); }
+  55% { transform: translateY(-3px) scale(1.01); }
+  75% { transform: translateY(-6px) scale(1.03); }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-12px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(88px) rotate(280deg); opacity: 0; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-celebrate {
+  animation: celebrateBounce 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-shake {
+  animation: gentleShake 340ms ease-in-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-confetti {
+  animation: confettiFall 1.1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pop-in,
+  .animate-celebrate,
+  .animate-gentle-shake,
+  .animate-slide-up,
+  .animate-confetti {
+    animation: none !important;
+  }
+  .btn-bevel-primary,
+  .btn-bevel-gold,
+  .btn-bevel-tech,
+  .btn-bevel-safety {
+    transition: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
